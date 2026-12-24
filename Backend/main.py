@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from database import connect, fetch_all, init_db
 
-FRONTEND = Path(__file__).parent.parent / "frontend"
+FRONTEND = Path(__file__).parent.parent / "Frontend"
 
 init_db()
 app = FastAPI(title="Portfolio API")

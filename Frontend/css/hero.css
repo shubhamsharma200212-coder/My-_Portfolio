@@ -1,92 +1,213 @@
 .hero {
+  --bg: var(--cream);
+  --paper: var(--red);
+  --fg: var(--red);
   height: 100vh;
   height: 100svh;
-  min-height: 480px;
+  min-height: 520px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding-bottom: 80px;
-  transition: background-color 0.4s;
+  background:
+    radial-gradient(circle at 50% 30%, #fff3, transparent 60%), var(--bg);
 }
 .hero.is-red {
-  background: var(--red);
+  --bg: var(--red);
+  --paper: var(--cream);
+  --fg: var(--cream);
 }
 
-/* --len is the longest line, so long words shrink to fit */
+/* Centred signature with thin lines */
+header {
+  justify-content: center;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo::before,
+.logo::after {
+  content: "";
+  width: 60px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+header .pill {
+  position: absolute;
+  right: 4vw;
+}
+
 .hero-word {
-  font-size: min(calc(112vw / var(--len, 9)), 22vh);
+  position: absolute;
+  top: 22%;
+  width: 100%;
   text-align: center;
-  white-space: pre-line;
-  line-height: 0.95;
+  font:
+    400 min(calc(120vw / var(--len, 9)), 18vh)/0.95 "Rubik Bubbles",
+    var(--display);
+}
+.line {
+  display: block;
+  white-space: nowrap;
+}
+/* Collage blotches clipped inside each letter */
+.letter {
+  display: inline-block;
+  min-width: 0.3em;
+  color: transparent;
+  background:
+    radial-gradient(ellipse 18% 12% at 30% 35%, var(--bg) 98%, transparent),
+    radial-gradient(ellipse 12% 20% at 70% 68%, var(--bg) 98%, transparent),
+    repeating-linear-gradient(35deg, transparent 0 7px, #ffffff55 7px 9px),
+    var(--fg);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.kicker {
+  position: absolute;
+  top: 17%;
+  left: 18%;
+  z-index: 2;
+  font: 600 1.6rem var(--script);
+  transform: rotate(-5deg);
+}
+
+.paper {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 40%;
+  filter: drop-shadow(0 -8px 10px #0004);
+}
+#paperEdge {
+  fill: #fff;
+}
+#paperBody {
+  fill: var(--paper);
 }
 
 .mascot {
-  width: min(60vw, 36vh);
-  aspect-ratio: 1;
-  margin-top: -3vh;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 50%;
-  background: var(--red);
-  border: 4px solid var(--ink);
-  box-shadow: 10px 10px 0 var(--ink);
-  font-size: min(24vw, 15vh);
-  transition: background-color 0.4s;
-}
-.is-red .mascot {
-  background: var(--cream);
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(48vw, 34vh);
+  height: 46%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: min(30vw, 24vh);
+  line-height: 1;
+  /* white sticker outline */
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+    drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 6px #0005);
 }
 .mascot img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: bottom;
 }
 
-/* Black torn-paper footer. The bottom padding leaves room for the next section's edge */
 .tags {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
+  bottom: 48px;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
-  padding: 26px 12px 44px;
-  background: var(--ink);
-  clip-path: polygon(
-    0 18px,
-    8% 6px,
-    17% 16px,
-    29% 2px,
-    41% 15px,
-    53% 4px,
-    66% 17px,
-    78% 3px,
-    89% 14px,
-    100% 5px,
-    100% 100%,
-    0 100%
-  );
+  padding: 0 16px;
+  font: 600 1.35rem var(--script);
 }
-.tags button {
-  font: 600 0.8rem var(--body);
-  color: var(--cream);
-  background: none;
+.tags span {
+  padding: 0 18px;
+  border-left: 1px solid #1116;
+}
+.tags span:first-child {
   border: 0;
-  border-radius: 99px;
-  padding: 6px 12px;
+}
+
+.steps {
+  position: absolute;
+  right: 14px;
+  top: 34%;
+  display: grid;
+  gap: 10px;
+}
+.steps button {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
   cursor: pointer;
+  border: 2px solid var(--ink);
+  background: none;
 }
-.tags button[aria-current="true"] {
-  background: var(--red);
-  color: var(--ink);
+.steps button[aria-current="true"] {
+  background: var(--ink);
 }
-.tags button:focus-visible {
-  outline-color: var(--cream);
+
+@media (max-width: 600px) {
+  .logo::before,
+  .logo::after {
+    display: none;
+  }
+  .logo {
+    margin-right: auto;
+  }
+  .kicker {
+    left: 8%;
+  }
+}
+/* Saaf letters, sirf chhote paper dots */
+.hero-word {
+  top: 15%;
+  letter-spacing: 0.03em;
+  font-family: "Titan One", var(--display);
+  font-size: min(calc(120vw / var(--len, 9)), 15vh);
+}
+.letter {
+  background:
+    radial-gradient(circle, var(--bg) 2px, transparent 3px) 0 0 / 23px 19px,
+    radial-gradient(circle, var(--bg) 1px, transparent 2px) 7px 5px / 13px 17px,
+    var(--fg);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.mascot {
+  bottom: 20%;
+  height: 38%;
+  font-size: min(28vw, 22vh);
+}
+.hero-word {
+  top: 17%;
+  font-size: min(calc(125vw / var(--len, 9)), 19vh);
+}
+.letter {
+  -webkit-text-stroke: 3px var(--fg);
+  background:
+    radial-gradient(
+      ellipse 34% 13% at var(--a) var(--b),
+      var(--bg) 96%,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 13% 24% at var(--c) var(--d),
+      var(--bg) 96%,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 40% 24% at var(--d) var(--a),
+      #ffffff77 96%,
+      transparent
+    ),
+    repeating-radial-gradient(
+      circle at var(--b) var(--c),
+      transparent 0 6px,
+      #ffffff44 6px 8px
+    ),
+    var(--fg);
+  -webkit-background-clip: text;
+  background-clip: text;
 }

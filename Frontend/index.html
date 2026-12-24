@@ -12,9 +12,11 @@
   <link rel="stylesheet" href="css/music.css">
   <link rel="stylesheet" href="css/chapters.css">
   <link rel="stylesheet" href="css/contact.css">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div id="preloader"><span id="dot"></span></div>
+  <div id="preloader"><button id="dot" aria-label="Open portfolio"></button></div>
 
   <svg class="grain" aria-hidden="true">
     <filter id="noise">
@@ -39,9 +41,14 @@
 
   <main>
 <section id="home" class="hero">
-  <h1 class="hero-word" id="heroWord">PORTFOLIO</h1>
+  <p class="kicker" id="kicker"></p>
+  <h1 class="hero-word" id="heroWord"></h1>
+  <svg class="paper" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+    <polygon id="paperEdge"/><polygon id="paperBody"/>
+  </svg>
   <div class="mascot" id="mascot"></div>
   <div class="tags" id="tags"></div>
+  <nav class="steps" id="steps" aria-label="Personas"></nav>
 </section>
    <section id="journey" class="journey red torn-top">
   <h2>My Journey</h2>
@@ -122,5 +129,6 @@
   <script src="js/music.js"></script>
   <script src="js/chapters.js"></script>
   <script src="js/contact.js"></script>
+  <script src="js/intro.js"></script>
 </body>
 </html>

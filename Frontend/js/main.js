@@ -39,17 +39,3 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
-// Preloader: dot grows, then the overlay fades away
-const preloader = document.getElementById("preloader");
-
-if (reduceMotion) {
-  preloader.remove();
-} else {
-  lenis.stop(); // no scrolling while loading
-  gsap.timeline({
-    onComplete: () => { preloader.remove(); lenis.start(); },
-  })
-    .to("#dot", { scale: 1.5, duration: 0.35, yoyo: true, repeat: 1 })
-    .to("#dot", { scale: 180, duration: 0.9, ease: "power4.in" })
-    .to(preloader, { opacity: 0, duration: 0.5 });
-}

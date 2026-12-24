@@ -1,64 +1,111 @@
-// Edit this list to change your personas.
-// To use your own drawing, set img, e.g. "images/coder.png" (inside frontend/).
+// Apni drawing: transparent PNG ko Frontend/images/ mein daalo, img mein path likho
 const personas = [
-  { word: "PORTFOLIO", tag: "Portfolio", icon: "👋", img: "" },
-  { word: "PROGRAMMER", tag: "Programmer", icon: "💻", img: "" },
-  { word: "DESIGNER", tag: "Designer", icon: "🎨", img: "" },
-  { word: "PROBLEM\nSOLVER", tag: "Problem solver", icon: "🧩", img: "" },
-  { word: "FAST\nLEARNER", tag: "Fast learner", icon: "⚡", img: "" },
-  { word: "CHAI\nLOVER", tag: "Chai lover", icon: "☕", img: "" },
-  { word: "JACK OF\nALL TRADES", tag: "Jack of all", icon: "🃏", img: "" },
+  {
+    word: "PORT\nFOLIO",
+    kicker: "crafted by hand",
+    icon: "🧑",
+    img: "images/me1.png",
+    tags: ["Thinker & Designer", "Problem Solver", "Programmer", "Chai Lover"],
+  },
+  {
+    word: "PROGRAM\nMER",
+    kicker: "only cool stuff",
+    icon: "🧑‍💻",
+    img: "images/laptop1.png",
+    tags: ["Python", "JavaScript", "FastAPI", "SQLite"],
+  },
+  {
+    word: "DESI\nGNER",
+    kicker: "thinking in systems",
+    icon: "🧑‍🎨",
+    img: "images/designer.png",
+    tags: ["Visual Identity", "Typography", "Art Direction"],
+  },
+  {
+    word: "PROBLEM\nSOLVER",
+    kicker: "every bug counts",
+    icon: "🕵️",
+    img: "images/problem_solver.png",
+    tags: ["Architecture", "Edge Cases", "Debugging"],
+  },
+  {
+    word: "FAST\nLEARNER",
+    kicker: "always curious",
+    icon: "🏃",
+    img: "images/fast_learning.png",
+    tags: ["New Tools", "Docs", "Side Projects"],
+  },
+  {
+    word: "CHAI\nLOVER",
+    kicker: "fueled by ginger chai",
+    icon: "☕",
+    img: "images/chai_lover.png",
+    tags: ["Warm Cups", "Late Nights", "Good Vibes"],
+  },
+  {
+    word: "KING OF\nALL TRADES",
+    kicker: "every hat, one craft",
+    icon: "🤹",
+    img: "images/king_card.png",
+    tags: ["Design", "Engineering", "Motion"],
+  },
 ];
 
-const hero = document.getElementById("home");
-const heroWord = document.getElementById("heroWord");
-const mascot = document.getElementById("mascot");
-const tags = document.getElementById("tags");
+const byId = (id) => document.getElementById(id);
+const hero = byId("home");
 let current = -1;
 
+// Draw the torn paper: a low mountain with jagged edges
+const top_ = [],
+  edge = [];
+for (let x = 0; x <= 1000; x += 20) {
+  const y = 190 - 140 * (1 - Math.abs(x - 500) / 500) + Math.random() * 28 - 14;
+  top_.push(`${x},${y}`);
+  edge.push(`${x},${y - 6 - Math.random() * 18}`);
+}
+byId("paperBody").setAttribute("points", `${top_.join(" ")} 1000,300 0,300`);
+byId("paperEdge").setAttribute("points", `${edge.join(" ")} 1000,300 0,300`);
+
 function showPersona(i) {
-  if (i === current) return; // only redraw when the persona changes
+  if (i === current) return;
   current = i;
   const p = personas[i];
+  const word = byId("heroWord");
+  const lines = p.word.split("\n");
 
-  heroWord.textContent = p.word;
-  heroWord.style.setProperty(
-    "--len",
-    Math.max(...p.word.split("\n").map((l) => l.length)),
-  );
-  hero.classList.toggle("is-red", i % 2 === 1); // alternate cream and red
+  hero.classList.toggle("is-red", i % 2 === 1);
+  word.style.setProperty("--len", Math.max(...lines.map((l) => l.length)));
+  word.setAttribute("aria-label", p.word.replace("\n", " "));
+  word.innerHTML = lines
+    .map(
+      (line) =>
+        `<span class="line" aria-hidden="true">${[...line].map((c) => `<span class="letter">${c}</span>`).join("")}</span>`,
+    )
+    .join("");
 
-  mascot.innerHTML = p.img ? `<img src="${p.img}" alt="${p.tag}">` : p.icon;
-  [...tags.children].forEach((btn, n) =>
-    btn.setAttribute("aria-current", n === i),
+  byId("kicker").textContent = p.kicker;
+  byId("mascot").innerHTML = p.img ? `<img src="${p.img}" alt="">` : p.icon;
+  byId("tags").innerHTML = p.tags.map((t) => `<span>${t}</span>`).join("");
+  [...byId("steps").children].forEach((b, n) =>
+    b.setAttribute("aria-current", n === i),
   );
 
   if (!reduceMotion) {
+    gsap.from(word.querySelectorAll(".letter"), {
+      y: 50,
+      rotate: () => gsap.utils.random(-35, 35),
+      opacity: 0,
+      stagger: 0.03,
+      duration: 0.5,
+      ease: "back.out(2)",
+    });
     gsap.fromTo(
-      mascot,
-      { scale: 0.7, rotate: -12 },
-      {
-        scale: 1,
-        rotate: 0,
-        duration: 0.45,
-        ease: "back.out(2)",
-        overwrite: true,
-      },
+      "#mascot",
+      { y: 40, scale: 0.9 },
+      { y: 0, scale: 1, duration: 0.5, overwrite: true },
     );
   }
 }
-
-personas.forEach((p, i) => {
-  const btn = document.createElement("button");
-  btn.textContent = p.tag;
-  btn.addEventListener("click", () => {
-    // Jump to the middle of this persona's slice of scroll
-    const y = pin.start + ((i + 0.5) / personas.length) * (pin.end - pin.start);
-    if (lenis) lenis.scrollTo(y);
-    else window.scrollTo(0, y);
-  });
-  tags.appendChild(btn);
-});
 
 const pin = ScrollTrigger.create({
   trigger: hero,
@@ -73,6 +120,17 @@ const pin = ScrollTrigger.create({
         Math.floor(self.progress * personas.length),
       ),
     ),
+});
+
+personas.forEach((p, i) => {
+  const btn = document.createElement("button");
+  btn.setAttribute("aria-label", p.word.replace("\n", " "));
+  btn.addEventListener("click", () => {
+    const y = pin.start + ((i + 0.5) / personas.length) * (pin.end - pin.start);
+    if (lenis) lenis.scrollTo(y);
+    else window.scrollTo(0, y);
+  });
+  byId("steps").appendChild(btn);
 });
 
 showPersona(0);
