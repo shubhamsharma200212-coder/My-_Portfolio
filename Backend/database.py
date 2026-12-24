@@ -39,12 +39,12 @@ CREATE TABLE IF NOT EXISTS messages (
 # Swap in your own details here. Empty URLs mean "use a placeholder".
 SEED = {
     "profile": [{
-        "name": "Your Name",
-        "email": "you@example.com",
-        "phone": "+91 00000 00000",
+        "name": "Shubham Sharma",
+        "email": "shubhamsharma252006@gmail.com",
+        "phone": "+91 9015341994",
         "socials": json.dumps([
-            {"label": "GitHub", "url": "https://github.com/"},
-            {"label": "LinkedIn", "url": "https://linkedin.com/"},
+            {"label": "GitHub", "url": "https://github.com/shubhamsharma200212-coder"},
+            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/shubham-sharma-62a160379/"},
         ]),
     }],
     "timeline": [
@@ -59,10 +59,11 @@ SEED = {
         {"title": "Atomic Habits", "author": "James Clear", "category": "Growth", "color": "#2F5D50", "cover_url": ""},
         {"title": "Deep Work", "author": "Cal Newport", "category": "Focus", "color": "#274690", "cover_url": ""},
     ],
-    "tracks": [
-        {"title": "Chai Break", "artist": "Sample Beat", "color": "#FF3B1D", "audio_url": "", "bpm": 78, "root_hz": 220.0},
-        {"title": "Late Night Commit", "artist": "Sample Beat", "color": "#274690", "audio_url": "", "bpm": 90, "root_hz": 174.6},
-        {"title": "Paper Planes", "artist": "Sample Beat", "color": "#2F5D50", "audio_url": "", "bpm": 102, "root_hz": 261.6},
+          "tracks": [
+        {"title": "The Night We Met", "artist": "Lord Huron", "color": "#FF3B1D", "audio_url": "audio/Lord Huron The Night We Met Official Audio.mp3", "bpm": 78, "root_hz": 220.0},
+        {"title": "Young Dumb & Broke", "artist": "Khalid", "color": "#274690", "audio_url": "audio/Khalid - Young Dumb & Broke (Lyrics).mp3", "bpm": 90, "root_hz": 174.6},
+        {"title": "Hope", "artist": "XXXTENTACION", "color": "#2F5D50", "audio_url": "audio/Hope.mp3", "bpm": 102, "root_hz": 261.6},
+        {"title": "Life Goes On", "artist": "Bagghe-e SMG", "color": "#2F5D50", "audio_url": "audio/Life Goes On.mp3", "bpm": 102, "root_hz": 261.6},
     ],
     "chapters": [
         {"title": "The Beginning", "body": "Curiosity came first. I wanted to know how websites worked.", "photo_url": "", "caption": "day one"},
