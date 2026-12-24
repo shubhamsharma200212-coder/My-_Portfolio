@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="shelf.css">
+</head>
+<body>
+  <div id="preloader"><span id="dot"></span></div>
+
+  <svg class="grain" aria-hidden="true">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noise)"/>
+  </svg>
+
+  <header>
+    <a class="logo" href="#home">Shubham Sharma</a>
+    <button class="pill" id="menuBtn" aria-expanded="false" aria-controls="menu">2026 · Menu</button>
+    <nav id="menu" hidden>
+      <a href="#journey">My Journey</a>
+      <a href="#shelf">Reading Shelf</a>
+      <a href="#soundtrack">My Soundtrack</a>
+      <a href="#chapters">Chapters</a>
+      <a href="#contact">Contact</a>
+      <link rel="stylesheet" href="music.css">
+    </nav>
+  </header>
+
+  <main>
+<section id="home" class="hero">
+  <h1 class="hero-word" id="heroWord">PORTFOLIO</h1>
+  <div class="mascot" id="mascot"></div>
+  <div class="tags" id="tags"></div>
+</section>
+   <section id="journey" class="journey red torn-top">
+  <h2>My Journey</h2>
+  <div class="window">
+    <div class="track" id="track">
+      <svg class="route" id="route" aria-hidden="true"><path id="routePath" pathLength="1"/></svg>
+    </div>
+  </div>
+  <div class="scrubber">
+    <div class="bar"><span id="barFill"></span></div>
+    <div class="stops" id="stops"></div>
+  </div>
+</section>
+    <section id="shelf" class="shelf red">
+  <div class="shelf-card">
+    <h2>Reading Shelf</h2>
+    <div class="books" id="books"></div>
+    <p class="caption" id="caption" aria-live="polite"></p>
+  </div>
+</section>
+   <section id="soundtrack" class="music torn-top">
+  <h2>My Soundtrack</h2>
+  <div class="player">
+    <div class="deck" id="deck">
+      <div class="disc" id="disc"><span id="label"></span></div>
+      <div class="arm"></div>
+    </div>
+    <div class="controls">
+      <h3 id="trackTitle">Loading…</h3>
+      <p id="trackArtist"></p>
+      <button id="playBtn" class="play">Play</button>
+      <label>Seek <input type="range" id="seek" min="0" max="1000" value="0"></label>
+      <p id="time">0:00 / 0:00</p>
+      <label>Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.6"></label>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </div>
+</section>
+    <section id="chapters" class="placeholder red torn-top"><h2>Chapters</h2></section>
+    <section id="contact" class="placeholder torn-top"><h2>Contact</h2></section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <script src="main.js"></script>
+  <script src="hero.js"></script>
+  <script src="journey.js"></script>
+  <script src="shelf.js"></script>
+  <script src="music.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+.journey {
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 0 20px;
+}
+.journey h2 {
+  text-align: center;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+}
+
+.window {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.track {
+  --card: min(78vw, 330px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 90px;
+  width: max-content;
+  height: 100%;
+  padding: 0 calc(50vw - var(--card) / 2);
+}
+
+.route {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+.route path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.card {
+  position: relative;
+  width: var(--card);
+  flex: none;
+  padding: 22px;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.card:nth-of-type(odd) {
+  transform: translateY(-24px) rotate(-2deg);
+}
+.card:nth-of-type(even) {
+  transform: translateY(24px) rotate(2deg);
+}
+.card strong {
+  display: block;
+  font: 2.4rem var(--display);
+}
+.card h3 {
+  margin: 4px 0 8px;
+  font-size: 1.2rem;
+}
+.card p {
+  line-height: 1.5;
+}
+.card em {
+  display: block;
+  margin-top: 10px;
+  font: normal 600 1.5rem var(--script);
+}
+
+.scrubber {
+  width: min(92vw, 700px);
+  margin: 0 auto;
+}
+.bar {
+  height: 6px;
+  background: rgba(17, 17, 17, 0.25);
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.stops {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.stops button {
+  font: 600 0.9rem var(--body);
+  background: none;
+  border: 0;
+  border-radius: 99px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.stops button[aria-current="true"] {
+  background: var(--ink);
+  color: var(--cream);
+}

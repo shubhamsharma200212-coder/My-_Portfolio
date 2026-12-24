@@ -1,0 +1,92 @@
+.hero {
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 80px;
+  transition: background-color 0.4s;
+}
+.hero.is-red {
+  background: var(--red);
+}
+
+/* --len is the longest line, so long words shrink to fit */
+.hero-word {
+  font-size: min(calc(112vw / var(--len, 9)), 22vh);
+  text-align: center;
+  white-space: pre-line;
+  line-height: 0.95;
+}
+
+.mascot {
+  width: min(60vw, 36vh);
+  aspect-ratio: 1;
+  margin-top: -3vh;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--red);
+  border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  font-size: min(24vw, 15vh);
+  transition: background-color 0.4s;
+}
+.is-red .mascot {
+  background: var(--cream);
+}
+.mascot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Black torn-paper footer. The bottom padding leaves room for the next section's edge */
+.tags {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 12px 44px;
+  background: var(--ink);
+  clip-path: polygon(
+    0 18px,
+    8% 6px,
+    17% 16px,
+    29% 2px,
+    41% 15px,
+    53% 4px,
+    66% 17px,
+    78% 3px,
+    89% 14px,
+    100% 5px,
+    100% 100%,
+    0 100%
+  );
+}
+.tags button {
+  font: 600 0.8rem var(--body);
+  color: var(--cream);
+  background: none;
+  border: 0;
+  border-radius: 99px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.tags button[aria-current="true"] {
+  background: var(--red);
+  color: var(--ink);
+}
+.tags button:focus-visible {
+  outline-color: var(--cream);
+}
