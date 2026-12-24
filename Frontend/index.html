@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="hero.css">
-  <link rel="stylesheet" href="journey.css">
-  <link rel="stylesheet" href="shelf.css">
+    <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/journey.css">
+  <link rel="stylesheet" href="css/shelf.css">
+  <link rel="stylesheet" href="css/music.css">
+  <link rel="stylesheet" href="css/chapters.css">
+  <link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
   <div id="preloader"><span id="dot"></span></div>
@@ -77,18 +80,47 @@
     </div>
   </div>
 </section>
-    <section id="chapters" class="placeholder red torn-top"><h2>Chapters</h2></section>
-    <section id="contact" class="placeholder torn-top"><h2>Contact</h2></section>
+   <section id="chapters" class="chapters red torn-top">
+  <h2>Chapters</h2>
+  <div class="book-wrap"><div id="flipbook"></div></div>
+  <div class="pager">
+    <button id="prevPage">Previous</button>
+    <div class="dots" id="dots"></div>
+    <button id="nextPage">Next</button>
+  </div>
+</section>
+   <section id="contact" class="contact torn-top">
+  <h2>Contact</h2>
+  <div>
+    <div class="gadget">
+      <div class="screen" id="screen" aria-live="polite"><p>No signal</p></div>
+      <div class="knobs"><i></i><i></i><i></i></div>
+      <span class="port"></span>
+    </div>
+    <div class="dock"><div class="cable" id="cable"></div></div>
+    <button class="plug" id="plugBtn">Plug in cable</button>
+  </div>
+  <form id="contactForm">
+    <h3>Send a message</h3>
+    <input name="name" placeholder="Your name" aria-label="Your name" required maxlength="80">
+    <input name="email" type="email" placeholder="Your email" aria-label="Your email" required maxlength="120">
+    <textarea name="message" rows="5" placeholder="Your message" aria-label="Your message" required minlength="5" maxlength="2000"></textarea>
+    <button>Send message</button>
+    <p id="formStatus" aria-live="polite"></p>
+  </form>
+</section>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
-  <script src="main.js"></script>
-  <script src="hero.js"></script>
-  <script src="journey.js"></script>
-  <script src="shelf.js"></script>
-  <script src="music.js"></script>
+    <script src="js/main.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/journey.js"></script>
+  <script src="js/shelf.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 </html>

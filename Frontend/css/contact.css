@@ -1,0 +1,141 @@
+.contact {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 40px 72px;
+  padding: 100px 5vw 60px;
+}
+.contact h2 {
+  width: 100%;
+  text-align: center;
+}
+
+.gadget {
+  position: relative;
+  width: min(86vw, 340px);
+  background: var(--red);
+  border: 4px solid var(--ink);
+  border-radius: 36px;
+  padding: 24px 24px 30px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.screen {
+  height: 290px;
+  overflow-y: auto;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  padding: 18px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: linear-gradient(135deg, #333, #111 45%);
+  color: #777;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  transition:
+    box-shadow 0.5s,
+    color 0.5s;
+}
+.screen.on {
+  color: var(--cream);
+  box-shadow:
+    0 0 28px #fff8c4,
+    inset 0 0 30px #ffffff22;
+}
+.screen b {
+  font: 1.5rem var(--display);
+}
+.knobs {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+.knobs i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: linear-gradient(
+    90deg,
+    var(--cream) 45%,
+    var(--ink) 45% 55%,
+    var(--cream) 55%
+  );
+}
+.port {
+  position: absolute;
+  bottom: 2px;
+  left: calc(50% - 22px);
+  width: 44px;
+  height: 10px;
+  background: var(--ink);
+  border-radius: 4px;
+}
+
+/* The dock hides the cable until it slides up */
+.dock {
+  height: 110px;
+  overflow: hidden;
+}
+.cable {
+  position: relative;
+  width: 10px;
+  height: 100%;
+  margin: auto;
+  background: var(--ink);
+  transform: translateY(100%);
+  transition: transform 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.cable::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -14px;
+  width: 38px;
+  height: 26px;
+  background: var(--ink);
+  border-radius: 6px;
+}
+.cable.in {
+  transform: translateY(0);
+}
+
+.plug,
+#contactForm button {
+  display: block;
+  margin: 12px auto 0;
+  font: 600 1rem var(--body);
+  background: var(--ink);
+  color: var(--cream);
+  border: 0;
+  border-radius: 99px;
+  padding: 12px 28px;
+  cursor: pointer;
+}
+
+#contactForm {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 380px);
+}
+#contactForm h3 {
+  font: 2.2rem var(--script);
+}
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  font: 1rem var(--body);
+  padding: 12px;
+  background: #fff8;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
