@@ -102,7 +102,7 @@ function showPersona(i) {
     gsap.fromTo(
       "#mascot",
       { y: 40, scale: 0.9 },
-      { y: 0, scale: 1, duration: 0.5, overwrite: true },
+      { y: 0, scale: 1, duration: 0.5, overwrite: "auto" },
     );
   }
 }

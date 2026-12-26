@@ -92,3 +92,6 @@
   }
 }
 .hero .letter:not(:has(svg)) { color: var(--fg); }
+body.intro-running #mascot { visibility: hidden; }
+body.intro-running #mascot { visibility: hidden !important; }
+body:not(.intro-running) #mascot { visibility: visible !important; opacity: 1 !important; }

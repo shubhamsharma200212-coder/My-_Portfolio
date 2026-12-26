@@ -1,5 +1,7 @@
 // Shared setup. Later phases add their own files after this one.
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.clearScrollMemory("manual");
+window.scrollTo(0, 0);
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
