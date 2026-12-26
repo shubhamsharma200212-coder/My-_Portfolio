@@ -12,8 +12,11 @@
   <link rel="stylesheet" href="css/music.css">
   <link rel="stylesheet" href="css/chapters.css">
   <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/music-extra.css">
   <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/collage.css">
 </head>
 <body>
   <div id="preloader"><button id="dot" aria-label="Open portfolio"></button></div>
@@ -51,70 +54,108 @@
   <nav class="steps" id="steps" aria-label="Personas"></nav>
 </section>
    <section id="journey" class="journey red torn-top">
-  <h2>My Journey</h2>
+  <div class="j-head">
+    <span class="sign">Shubham Sharma</span>
+    <h2 id="jTitle" aria-label="The journey so far">THE JOURNEY SO FAR</h2>
+    <span id="jCount"></span>
+  </div>
   <div class="window">
     <div class="track" id="track">
       <svg class="route" id="route" aria-hidden="true"><path id="routePath" pathLength="1"/></svg>
     </div>
   </div>
-  <div class="scrubber">
-    <div class="bar"><span id="barFill"></span></div>
-    <div class="stops" id="stops"></div>
-  </div>
+  <div class="j-foot"><div class="stops" id="stops"></div><span>scroll →</span></div>
 </section>
-    <section id="shelf" class="shelf red">
+   <section id="shelf" class="shelf red">
   <div class="shelf-card">
-    <h2>Reading Shelf</h2>
+    <div class="s-head">
+      <div>
+        <p class="s-kick">books that shaped how I think and build</p>
+        <h2 id="sTitle" aria-label="The reading shelf">THE READING SHELF</h2>
+      </div>
+      <button id="surprise" class="chip">Surprise me</button>
+    </div>
+    <div class="filters" id="filters"></div>
     <div class="books" id="books"></div>
     <p class="caption" id="caption" aria-live="polite"></p>
   </div>
 </section>
-   <section id="soundtrack" class="music torn-top">
-  <h2>My Soundtrack</h2>
-  <div class="player">
-    <div class="deck" id="deck">
-      <div class="disc" id="disc"><span id="label"></span></div>
-      <div class="arm"></div>
+  <section id="soundtrack" class="music">
+  <div class="m-card">
+    <div class="m-head">
+      <div><p class="m-kick">on heavy rotation while building</p>
+        <h2 id="mTitle" aria-label="My soundtrack">MY SOUNDTRACK</h2></div>
+      <span class="hint">● PICK A CD TO SPIN</span>
     </div>
-    <div class="controls">
-      <h3 id="trackTitle">Loading…</h3>
-      <p id="trackArtist"></p>
-      <button id="playBtn" class="play">Play</button>
-      <label>Seek <input type="range" id="seek" min="0" max="1000" value="0"></label>
-      <p id="time">0:00 / 0:00</p>
-      <label>Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.6"></label>
-      <div class="thumbs" id="thumbs"></div>
+    <div class="player">
+      <div class="deck" id="deck">
+        <button class="disc" id="disc" aria-label="Play or pause"><span id="label"></span></button>
+        <i class="base"></i>
+        <div class="arm" id="arm">
+          <svg viewBox="-41 0 82 232" fill="none" aria-hidden="true">
+            <path d="M0 0C2 60 14 90 8 122S-20 180-26 204" stroke="#8a6a20" stroke-width="9"/>
+            <path d="M0 0C2 60 14 90 8 122S-20 180-26 204" stroke="#f1d27a" stroke-width="4"/>
+            <rect x="-8" y="6" width="16" height="30" rx="3" fill="#111"/>
+            <rect x="-37" y="198" width="17" height="32" rx="3" fill="#141414" stroke="#c9a445" transform="rotate(28 -28 214)"/>
+          </svg>
+        </div>
+        <i class="knob k1"></i><i class="knob k2"></i><i class="pitch"></i><i class="start"></i>
+        <span class="brand">SOUND·1200</span>
+      </div>
+      <div class="panel">
+        <div class="box">
+          <div class="now"><span class="art" id="art"></span>
+            <div><small id="trackNo"></small><h3 id="trackTitle">Loading…</h3><p id="trackArtist"></p></div></div>
+          <div class="btns">
+            <button id="prev" aria-label="Previous">⏮</button>
+            <button id="playBtn" aria-label="Play or pause"></button>
+            <button id="next" aria-label="Next">⏭</button>
+            <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+            <span id="time">0:00</span>
+            <div class="vol"><button id="mute" aria-label="Mute" aria-pressed="false"></button>
+              <input type="range" id="volume" min="0" max="1" step="0.01" value="0.6" aria-label="Volume"></div>
+          </div>
+        </div>
+        <button id="shuffle" aria-pressed="false" hidden></button><button id="repeat" aria-pressed="false" hidden></button>
+        <div class="c-head"><p id="count"></p><small>Scroll &amp; click a CD to play</small></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
     </div>
   </div>
 </section>
-   <section id="chapters" class="chapters red torn-top">
-  <h2>Chapters</h2>
+   <section id="chapters" class="chapters red">
+  <h2 id="cTitle" aria-label="Chapters of one continuous story">CHAPTERS OF ONE CONTINUOUS STORY</h2>
   <div class="book-wrap"><div id="flipbook"></div></div>
+  <div class="dots" id="dots"></div>
   <div class="pager">
-    <button id="prevPage">Previous</button>
-    <div class="dots" id="dots"></div>
-    <button id="nextPage">Next</button>
+    <button id="prevPage">← Previous</button>
+    <span id="pageNo" aria-live="polite"></span>
+    <button id="nextPage">Next →</button>
+    <button id="auto" aria-pressed="false">Auto read</button>
   </div>
 </section>
-   <section id="contact" class="contact torn-top">
-  <h2>Contact</h2>
-  <div>
+   <section id="contact" class="contact red">
+  <h2>Get in touch</h2>
+  <div class="device" id="device">
     <div class="gadget">
-      <div class="screen" id="screen" aria-live="polite"><p>No signal</p></div>
-      <div class="knobs"><i></i><i></i><i></i></div>
-      <span class="port"></span>
+      <div class="screen" id="screen" aria-live="polite"></div>
+      <div class="social" id="social"></div>
+      <i class="dial"></i><i class="speaker"></i><i class="face">☺</i>
+      <i class="side a"></i><i class="side b"></i>
     </div>
-    <div class="dock"><div class="cable" id="cable"></div></div>
-    <button class="plug" id="plugBtn">Plug in cable</button>
+    <div class="dock"><div class="cable" id="cable"><span>☺ •</span></div></div>
   </div>
-  <form id="contactForm">
-    <h3>Send a message</h3>
-    <input name="name" placeholder="Your name" aria-label="Your name" required maxlength="80">
-    <input name="email" type="email" placeholder="Your email" aria-label="Your email" required maxlength="120">
-    <textarea name="message" rows="5" placeholder="Your message" aria-label="Your message" required minlength="5" maxlength="2000"></textarea>
-    <button>Send message</button>
-    <p id="formStatus" aria-live="polite"></p>
-  </form>
+  <button class="plug" id="plugBtn">plug in cable</button>
+  <details>
+    <summary>or send a message</summary>
+    <form id="contactForm">
+      <input name="name" placeholder="Your name" aria-label="Your name" required maxlength="80">
+      <input name="email" type="email" placeholder="Your email" aria-label="Your email" required maxlength="120">
+      <textarea name="message" rows="4" placeholder="Your message" aria-label="Your message" required minlength="5" maxlength="2000"></textarea>
+      <button>Send</button>
+      <p id="formStatus" aria-live="polite"></p>
+    </form>
+  </details>
 </section>
   </main>
 
@@ -127,8 +168,12 @@
   <script src="js/journey.js"></script>
   <script src="js/shelf.js"></script>
   <script src="js/music.js"></script>
+  <script src="js/music-extra.js"></script>
   <script src="js/chapters.js"></script>
   <script src="js/contact.js"></script>
+  <script src="js/letters.js"></script>
   <script src="js/intro.js"></script>
+  <script src="js/mascot.js"></script>
+
 </body>
 </html>

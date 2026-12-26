@@ -1,62 +1,72 @@
 async function initJourney() {
-  const section = document.getElementById("journey");
-  const track = document.getElementById("track");
-  const route = document.getElementById("route");
-  const path = document.getElementById("routePath");
-  const fill = document.getElementById("barFill");
-  const stops = document.getElementById("stops");
+  const $ = (id) => document.getElementById(id);
+  const section = $("journey"),
+    track = $("track"),
+    path = $("routePath");
 
   let items;
   try {
     items = await getJSON("/api/timeline");
   } catch (err) {
     console.error(err);
-    track.textContent = "Couldn't load the timeline. Check that the server is running.";
+    track.textContent = "Couldn't load the timeline. Check the server.";
     return;
   }
 
-  const cards = items.map((item) => {
-    const card = document.createElement("article");
-    card.className = "card";
-    // textContent treats your data as plain text, never as HTML
-    [["strong", item.year], ["h3", item.title], ["p", item.description], ["em", item.note]]
-      .forEach(([tag, text]) => {
-        const el = document.createElement(tag);
-        el.textContent = text;
-        card.appendChild(el);
-      });
-    track.appendChild(card);
-    return card;
+  const no = (i) => String(i + 1).padStart(2, "0");
+  const miles = items.map((item, i) => {
+    const el = document.createElement("article");
+    el.className = "mile";
+    el.innerHTML = `<div class="year"><small>${no(i)}</small><b></b></div>
+      <div class="kick"></div><h3></h3><p></p><i class="dot"></i><em></em>`;
+    const put = (sel, text) => (el.querySelector(sel).textContent = text);
+    put("b", item.year);
+    put(".kick", item.kicker || `Chapter ${no(i)}`);
+    put("h3", item.title);
+    put("p", item.description);
+    put("em", item.note);
+    track.appendChild(el);
+    return el;
   });
 
-  // How far the cards need to travel sideways
-  const distance = () => track.scrollWidth - track.parentElement.clientWidth;
-
-  // Draw a curve through the centre of every card
+  // Line har dot se guzarti hai; har doosre hisse mein loop banta hai
   function drawPath() {
-    route.setAttribute("width", track.scrollWidth);
-    route.setAttribute("height", track.offsetHeight);
-    const points = cards.map((c) => [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight / 2]);
-    let d = `M ${points[0]}`;
-    for (let i = 1; i < points.length; i++) {
-      const [x1, y1] = points[i - 1];
-      const [x2, y2] = points[i];
-      const mid = (x1 + x2) / 2;
-      const wobble = i % 2 ? 110 : -110;
-      d += ` C ${mid},${y1 + wobble} ${mid},${y2 - wobble} ${x2},${y2}`;
+    $("route").setAttribute("width", track.scrollWidth);
+    $("route").setAttribute("height", track.offsetHeight);
+    const pts = miles.map((m) => {
+      const d = m.querySelector(".dot");
+      return [m.offsetLeft + d.offsetLeft + 7, m.offsetTop + d.offsetTop + 7];
+    });
+    let d = `M ${pts[0][0] - 220},${pts[0][1]} L ${pts[0]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x1, y1] = pts[i - 1],
+        [x2, y2] = pts[i];
+      const g = x2 - x1,
+        mx = (x1 + x2) / 2,
+        my = (y1 + y2) / 2;
+      d +=
+        i % 2
+          ? ` C ${x1 + g * 0.4},${y1} ${x2 - g * 0.4},${y2} ${x2},${y2}`
+          : ` C ${x1 + g * 0.35},${y1} ${mx + 90},${my + 10} ${mx + 40},${my + 65}
+            C ${mx - 10},${my + 120} ${mx - 70},${my + 40} ${mx},${my + 20}
+            C ${mx + 70},${my} ${x2 - g * 0.25},${y2} ${x2},${y2}`;
     }
     path.setAttribute("d", d);
   }
 
-  // Update the line, the progress bar and the active year
+  let active = 0;
   function update(progress) {
-    path.style.strokeDashoffset = 1 - (0.1 + 0.9 * progress);
-    fill.style.transform = `scaleX(${progress})`;
-    const active = Math.round(progress * (items.length - 1));
-    [...stops.children].forEach((b, i) => b.setAttribute("aria-current", i === active));
+    active = Math.round(progress * (items.length - 1));
+    path.style.strokeDashoffset = 1 - Math.min(1, 0.12 + progress * 0.9);
+    miles.forEach((m, i) => m.classList.toggle("active", i === active));
+    [...$("stops").children].forEach((b, i) =>
+      b.setAttribute("aria-current", i === active),
+    );
+    $("jCount").textContent = `${no(active)} / ${no(items.length - 1)}`;
   }
 
-  const tween = gsap.to(track, {
+  const distance = () => track.scrollWidth - track.parentElement.clientWidth;
+  const st = gsap.to(track, {
     x: () => -distance(),
     ease: "none",
     scrollTrigger: {
@@ -66,27 +76,46 @@ async function initJourney() {
       pin: true,
       scrub: true,
       invalidateOnRefresh: true,
-      onRefresh: (self) => { drawPath(); update(self.progress); },
-      onUpdate: (self) => update(self.progress),
+      onToggle: (s) => document.body.classList.toggle("in-journey", s.isActive),
+      onRefresh: (s) => {
+        drawPath();
+        update(s.progress);
+      },
+      onUpdate: (s) => update(s.progress),
     },
-  });
+  }).scrollTrigger;
+
+  function goTo(i) {
+    const n = Math.max(0, Math.min(items.length - 1, i));
+    const y =
+      st.start + (n / Math.max(1, items.length - 1)) * (st.end - st.start);
+    if (lenis) lenis.scrollTo(y);
+    else scrollTo(0, y);
+  }
 
   items.forEach((item, i) => {
     const btn = document.createElement("button");
-    btn.textContent = item.year;
-    btn.addEventListener("click", () => {
-      const st = tween.scrollTrigger;
-      const y = st.start + (i / Math.max(1, items.length - 1)) * (st.end - st.start);
-      if (lenis) lenis.scrollTo(y);
-      else window.scrollTo(0, y);
-    });
-    stops.appendChild(btn);
+    btn.textContent = `${no(i)} · ${item.year}`;
+    btn.addEventListener("click", () => goTo(i));
+    $("stops").appendChild(btn);
+  });
+
+  addEventListener("keydown", (e) => {
+    if (!st.isActive || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    goTo(active + (e.key === "ArrowRight" ? 1 : -1));
   });
 
   drawPath();
   update(0);
-  // Recalculate once fonts have loaded, since they change card sizes
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
+
+// Title ko collage letters banao (collageSVG letters.js se aata hai)
+addEventListener("load", () => {
+  const title = document.getElementById("jTitle");
+  title.innerHTML = [...title.textContent]
+    .map((c) => `<span>${c === " " ? "" : collageSVG(c)}</span>`)
+    .join("");
+});
 
 initJourney();

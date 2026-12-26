@@ -10,7 +10,7 @@ from database import connect, fetch_all, init_db
 FRONTEND = Path(__file__).parent.parent / "Frontend"
 
 init_db()
-app = FastAPI(title="Portfolio API")
+app = FastAPI(title="Portfolio API") 
 
 
 def get_profile():

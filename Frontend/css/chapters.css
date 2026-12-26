@@ -1,91 +1,163 @@
 .chapters {
+  --fg: var(--cream);
+  --bg: var(--red);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
-  padding: 100px 4vw 60px;
+  gap: 22px;
+  padding: 90px 3vw 50px;
+}
+.chapters h2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.5em;
+  font-size: clamp(1.1rem, 3vw, 2.4rem);
+}
+.chapters h2 b {
+  display: flex;
+}
+.chapters h2 i {
+  width: 0.65em;
+  height: 1.1em;
+  margin-right: 0.05em;
+}
+.chapters h2 svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 .book-wrap {
-  width: min(100%, 800px);
+  width: min(100%, 920px, 130vh);
+  filter: drop-shadow(0 26px 22px #0006);
 }
 
 .page {
-  background: var(--cream);
-  border: 1px solid #0003;
+  background: #f8f4ea;
   overflow: hidden;
 }
+.page.l {
+  box-shadow:
+    inset -30px 0 30px -18px #0004,
+    inset 8px 0 0 #d8cfbd;
+}
+.page.r {
+  box-shadow:
+    inset 30px 0 30px -18px #0004,
+    inset -8px 0 0 #d8cfbd;
+}
 .page.hard {
-  background: var(--ink);
+  background: linear-gradient(90deg, #000 0 4%, #2a2a2a 7%, #151515);
   color: var(--cream);
-  border: 6px double var(--cream);
+  box-shadow:
+    inset 0 0 0 12px #151515,
+    inset 0 0 0 14px #c9a445;
 }
 .sheet {
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 14px;
+  padding: 9%;
+}
+.hard .sheet,
+.photo-page {
   align-items: center;
-  gap: 16px;
-  padding: 24px;
   text-align: center;
 }
-
-.sheet h3 {
+.seal {
+  width: 74px;
+  aspect-ratio: 1;
+  border: 2px dashed #0005;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-self: center;
   font:
-    700 2rem Georgia,
+    700 1.4rem Georgia,
     serif;
 }
+.sheet h3 {
+  font:
+    italic 700 1.7rem/1.2 Georgia,
+    serif;
+}
+.hard h3 {
+  font:
+    2.4rem "Lilita One",
+    var(--display);
+}
 .sheet p {
-  line-height: 1.7;
+  line-height: 1.8;
+  font-size: 0.95rem;
 }
 .photo {
   width: 100%;
-  height: 65%;
+  height: 66%;
+  object-fit: cover;
+  border: 8px solid #fff;
+  box-shadow: 0 8px 16px #0004;
+  rotate: -2deg;
   display: grid;
   place-items: center;
-  border: 2px dashed var(--ink);
-  object-fit: cover;
+  background: #e5ddcc;
+  color: #111;
 }
 .hand {
-  font: 600 1.6rem var(--script);
+  font: 600 1.5rem var(--script);
 }
 .number {
   margin-top: auto;
-  font-size: 0.8rem;
-}
-.hard .sheet h3 {
-  font-family: var(--display);
+  font:
+    0.75rem Georgia,
+    serif;
+  opacity: 0.6;
+  align-self: center;
 }
 
-.pager {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-}
-.pager > button {
-  font: 600 0.9rem var(--body);
-  background: var(--cream);
-  border: 2px solid var(--ink);
-  border-radius: 99px;
-  padding: 8px 18px;
-  cursor: pointer;
-}
 .dots {
   display: flex;
   gap: 10px;
 }
 .dots button {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 99px;
   cursor: pointer;
-  border: 2px solid var(--ink);
-  background: none;
+  background: #f2efe988;
+  transition: width 0.3s;
 }
 .dots button[aria-current="true"] {
-  background: var(--ink);
+  width: 30px;
+  background: var(--cream);
+}
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--cream);
+}
+.pager button {
+  font: 600 0.85rem var(--body);
+  color: var(--cream);
+  background: none;
+  border: 1.5px solid var(--cream);
+  border-radius: 99px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.pager button[aria-pressed="true"] {
+  background: var(--cream);
+  color: var(--ink);
+}
+#pageNo {
+  min-width: 80px;
+  text-align: center;
+  font-size: 0.8rem;
 }

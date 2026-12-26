@@ -1,7 +1,12 @@
+const COVERS = {
+  "The Night We Met": "images/night.png",
+  "Young Dumb & Broke": "images/young.png",
+  "Hope": "images/Hope.png",
+  "Life Goes On": "images/life.png",
+};
+
 async function initMusic() {
   const $ = (id) => document.getElementById(id);
-  const SYNTH_LENGTH = 32; // seconds
-
   let tracks;
   try {
     tracks = await getJSON("/api/tracks");
@@ -12,129 +17,155 @@ async function initMusic() {
   }
 
   const audio = new Audio();
-  let track, playing = false, useSynth = false;
-  let ctx, gain, beatTimer, startedAt = 0, offset = 0, nextBeat = 0, step = 0;
+    window.player = audio;
+  let index = 0,
+    playing = false,
+    synth = false,
+    ctx,
+    gain,
+    timer,
+    synthTime = 0,
+    step = 0;
 
-  // ---------- Synth fallback ----------
-  function note(freq, when, length, level) {
-    const osc = ctx.createOscillator();
-    const env = ctx.createGain();
-    osc.frequency.value = freq;
-    env.gain.setValueAtTime(level, when);
-    env.gain.exponentialRampToValueAtTime(0.001, when + length);
+  // MP3 na chale to halki beat
+  function beat() {
+    const t = tracks[index];
+    const osc = ctx.createOscillator(),
+      env = ctx.createGain();
+    osc.frequency.value =
+      t.root_hz * [1, 1.25, 1.5, 1.875, 1.5, 1.25][step++ % 6];
+    env.gain.setValueAtTime(0.25, ctx.currentTime);
+    env.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
     osc.connect(env).connect(gain);
-    osc.start(when);
-    osc.stop(when + length);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.5);
+    synthTime += 60 / t.bpm;
+    if (synthTime >= 32) finished();
   }
-
-  function startSynth() {
-    if (!ctx) {
-      ctx = new AudioContext(); // browsers only allow this after a click
-      gain = ctx.createGain();
-      gain.connect(ctx.destination);
-    }
-    ctx.resume();
-    gain.gain.value = $("volume").value;
-    startedAt = ctx.currentTime - offset;
-    nextBeat = ctx.currentTime + 0.05;
-    clearInterval(beatTimer);
-    beatTimer = setInterval(() => {
-      // Schedule beats slightly ahead so the timing stays steady
-      while (nextBeat < ctx.currentTime + 0.1) {
-        const melody = [1, 1.25, 1.5, 1.875, 1.5, 1.25, 1.125, 1.5];
-        note(track.root_hz * melody[step % 8], nextBeat, 0.5, 0.2);
-        if (step % 2 === 0) note(60, nextBeat, 0.25, 0.6); // soft kick
-        nextBeat += 60 / track.bpm;
-        step++;
-      }
-    }, 25);
-  }
-
-  // ---------- One set of controls for both sources ----------
-  const duration = () => (useSynth ? SYNTH_LENGTH : audio.duration || 0);
-  const position = () =>
-    useSynth ? (playing ? ctx.currentTime - startedAt : offset) : audio.currentTime;
 
   function setPlaying(on) {
-    if (useSynth) {
-      if (on) startSynth();
-      else {
-        offset = position();
-        clearInterval(beatTimer);
-      }
-    } else if (on) {
-      audio.play().catch((err) => console.warn(err));
-    } else {
-      audio.pause();
-    }
     playing = on;
+    clearInterval(timer);
+    if (!on) audio.pause();
+    else if (synth) {
+      ctx ??= new AudioContext();
+      gain ??= ctx.createGain();
+      gain.connect(ctx.destination);
+      gain.gain.value = audio.muted ? 0 : audio.volume;
+      ctx.resume();
+      timer = setInterval(beat, 60000 / tracks[index].bpm);
+    } else audio.play().catch((e) => console.warn(e));
     $("deck").classList.toggle("playing", on);
     $("playBtn").textContent = on ? "Pause" : "Play";
+    draw();
   }
 
-  function seekTo(seconds) {
-    if (!useSynth) { audio.currentTime = seconds; return; }
-    offset = seconds;
-    if (playing) startedAt = ctx.currentTime - seconds;
-  }
-
-  function load(i) {
-    const wasPlaying = playing;
+  function load(i, play = playing) {
     setPlaying(false);
-    track = tracks[i];
-    offset = 0;
-    step = 0;
-    useSynth = !track.audio_url;
-    if (useSynth) audio.removeAttribute("src");
-    else audio.src = track.audio_url;
+    index = (i + tracks.length) % tracks.length;
+    const t = tracks[index];
+    synth = !t.audio_url;
+    synthTime = 0;
+    if (!synth) audio.src = t.audio_url;
 
-    $("trackTitle").textContent = track.title;
-    $("trackArtist").textContent = track.artist;
-    $("label").textContent = track.title;
-    $("label").style.background = track.color;
-    [...$("thumbs").children].forEach((b, n) => b.setAttribute("aria-current", n === i));
-    if (wasPlaying) setPlaying(true);
+    const cover = COVERS[t.title]
+      ? `url("${COVERS[t.title]}")`
+      : `linear-gradient(135deg, ${t.color}, #222)`;
+    $("art").style.backgroundImage = cover;
+    $("label").style.backgroundImage = cover;
+    $("label").textContent = t.artist;
+    $("trackTitle").textContent = t.title;
+    $("trackArtist").textContent = t.artist;
+    $("trackNo").textContent = `TRACK ${String(index + 1).padStart(2, "0")}`;
+    [...$("thumbs").children].forEach((b, n) =>
+      b.setAttribute("aria-pressed", n === index),
+    );
+    setPlaying(play);
   }
 
-  // A missing or broken MP3 falls back to the synth
-  audio.addEventListener("error", () => {
-    if (!track.audio_url || useSynth) return;
-    useSynth = true;
-    if (playing) startSynth();
-  });
-  audio.addEventListener("ended", () => { audio.currentTime = 0; setPlaying(false); });
+  const pressed = (id) => $(id).getAttribute("aria-pressed") === "true";
+  function skip(dir) {
+    if (pressed("shuffle") && tracks.length > 1) {
+      dir = 1 + Math.floor(Math.random() * (tracks.length - 1));
+    }
+    load(index + dir);
+  }
+  function finished() {
+    if (pressed("repeat")) load(index, true);
+    else {
+      skip(1);
+      setPlaying(true);
+    }
+  }
 
-  $("playBtn").addEventListener("click", () => setPlaying(!playing));
-  $("seek").addEventListener("input", (e) => seekTo((e.target.value / 1000) * duration()));
-  $("volume").addEventListener("input", (e) => {
-    audio.volume = e.target.value;
-    if (gain) gain.gain.value = e.target.value;
+  const total = () => (synth ? 32 : audio.duration || 0);
+  const now = () => (synth ? synthTime : audio.currentTime);
+  const clock = (s) =>
+    `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  function draw() {
+    const p = total() ? Math.min(1, now() / total()) : 0;
+    $("seek").value = p * 1000;
+    $("time").textContent = `${clock(now())} / ${clock(total())}`;
+    $("arm").style.setProperty(
+      "--angle",
+      playing ? `${23 + p * 14}deg` : "0deg",
+    );
+  }
+  setInterval(draw, 250);
+
+  audio.addEventListener("ended", finished);
+  audio.addEventListener("error", () => {
+    synth = true;
+    if (playing) setPlaying(true);
   });
-  audio.volume = $("volume").value;
+
+  $("playBtn").onclick = $("disc").onclick = () => setPlaying(!playing);
+  $("prev").onclick = () => skip(-1);
+  $("next").onclick = () => skip(1);
+  ["shuffle", "repeat", "mute"].forEach((id) => {
+    $(id).onclick = () => {
+      $(id).setAttribute("aria-pressed", !pressed(id));
+      audio.muted = pressed("mute");
+      if (gain) gain.gain.value = audio.muted ? 0 : audio.volume;
+    };
+  });
+    function setVolume() {
+    const value = Number($("volume").value);
+    audio.volume = value;
+    audio.muted = false;
+    $("mute").setAttribute("aria-pressed", false);
+    if (gain) gain.gain.value = value;
+    $("mute").textContent = `Mute · ${Math.round(value * 100)}%`;
+  }
+  $("volume").addEventListener("input", setVolume);
+  setVolume();
+  $("seek").oninput = (e) => {
+    const s = (e.target.value / 1000) * total();
+    if (synth) synthTime = s;
+    else audio.currentTime = s;
+  };
 
   tracks.forEach((t, i) => {
     const btn = document.createElement("button");
-    btn.style.setProperty("--color", t.color);
-    btn.setAttribute("aria-label", `Choose ${t.title}`);
-    btn.addEventListener("click", () => load(i));
-    $("thumbs").appendChild(btn);
+    const cd = document.createElement("i");
+        cd.style.setProperty("--color", t.color);
+    if (COVERS[t.title]) cd.style.backgroundImage =
+      `radial-gradient(circle, var(--cream) 0 9%, #999 10% 15%, #0000 16%), url("${COVERS[t.title]}")`;
+    btn.append(cd, t.title);
+    btn.onclick = () => load(i, true);
+    $("thumbs").append(btn);
   });
-
-  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-
-  // Keep the progress bar and time up to date
-  setInterval(() => {
-    if (useSynth && playing && position() >= SYNTH_LENGTH) {
-      setPlaying(false);
-      offset = 0;
-    }
-    const total = duration();
-    $("seek").value = total ? (position() / total) * 1000 : 0;
-    $("time").textContent = `${clock(position())} / ${clock(total)}`;
-  }, 200);
-
-  load(0);
+  $("count").textContent = `CD COLLECTION · ${tracks.length} DISCS`;
+  load(0, false);
   ScrollTrigger.refresh();
 }
+
+addEventListener("load", () => {
+  const title = document.getElementById("mTitle");
+  if (typeof collageSVG !== "function") return;
+  title.innerHTML = [...title.textContent]
+    .map((c) => `<span>${c === " " ? "" : collageSVG(c)}</span>`)
+    .join("");
+});
 
 initMusic();

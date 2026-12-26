@@ -1,0 +1,94 @@
+/* --w = word ki chaudai, --h = unchai. Character inhi se size leta hai */
+.hero {
+  --w: min(72vw, 118vh);
+  --h: calc(var(--w) * 0.4);
+}
+
+.hero .hero-word {
+  top: calc(46% - var(--h) / 2);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  translate: none;
+  width: var(--w);
+  height: var(--h);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hero .line {
+  display: flex;
+  gap: 1.5%;
+  height: 48%;
+}
+.hero .letter {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  -webkit-text-stroke: 0;
+}
+.letter svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero .mascot {
+  top: calc(46% - var(--h) * 0.44);
+  height: calc(var(--h) * 1.18);
+  width: calc(var(--w) * 0.34);
+}
+.hero .kicker {
+  top: calc(46% - var(--h) / 2 - 34px);
+  left: calc(50% - var(--w) / 2);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    --w: 92vw;
+    --h: 60vw;
+  }
+}
+.hero {
+  --w: min(84vw, 140vh);
+  --h: calc(var(--w) * 0.34);
+}
+
+.hero .hero-word {
+  top: calc(42% - var(--h) / 2);
+}
+.hero .line {
+  gap: 30%;
+} /* beech ki jagah, aapki photo ke liye */
+.half {
+  flex: 1 1 0;
+  display: flex;
+  gap: 4%;
+  min-width: 0;
+}
+
+.hero .mascot {
+  top: calc(42% - var(--h) * 0.46);
+  height: calc(var(--h) * 1.22);
+  width: calc(var(--w) * 0.28);
+}
+.hero .kicker {
+  top: calc(42% - var(--h) / 2 - 34px);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    --w: 96vw;
+    --h: 56vw;
+  }
+  .hero .line {
+    gap: 34%;
+  }
+  .hero .mascot {
+    width: calc(var(--w) * 0.34);
+  }
+}
+.hero .letter:not(:has(svg)) { color: var(--fg); }

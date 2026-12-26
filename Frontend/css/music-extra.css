@@ -1,0 +1,191 @@
+/* Turntable details */
+.music .disc {
+  border: 10px solid #151515;
+  outline: 2px solid #666;
+}
+.music .disc::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ddd 0 0.8deg, #222 0.8deg 2deg);
+  mask: radial-gradient(closest-side, #0000 94%, #000 94.5% 98.5%, #0000 99%);
+}
+.music #label {
+  width: 38%;
+  font-size: 0;
+  background-color: var(--red);
+  background-size: 135%;
+  background-position: center;
+}
+.music .art {
+  background-size: 135%;
+  background-position: center;
+}
+.deck::before {
+  content: "";
+  position: absolute;
+  left: 9%;
+  bottom: 17%;
+  width: 10px;
+  height: 16px;
+  z-index: 2;
+  border-radius: 4px;
+  background: #ff2a2a;
+  box-shadow: 0 0 18px 8px #ff2a2a99;
+}
+.deck::after {
+  content: "";
+  position: absolute;
+  left: 75%;
+  top: 3%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #111;
+  border: 3px solid #999;
+}
+.music .start {
+  display: grid;
+  place-items: center;
+}
+.start::after {
+  content: "START·STOP";
+  color: #ccc;
+  font: 600 0.45rem var(--body);
+}
+.pitch::before {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: repeating-linear-gradient(#111 0 1px, #0000 1px 9px);
+}
+.music .brand {
+  background: #111;
+  color: #ddd;
+  padding: 4px 10px;
+  border-radius: 3px;
+  right: 4%;
+}
+
+/* Sound tray panel ke andar */
+.tray {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #0002;
+}
+.tray > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tray input {
+  flex: 1;
+  width: auto;
+  min-width: 100px;
+  margin: 0;
+}
+.tray output {
+  min-width: 40px;
+  font: 0.75rem monospace;
+}
+.panel .tray #mute {
+  font-size: 0;
+}
+#moreBtn[aria-expanded="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.music .c-head {
+  margin-top: 24px;
+}
+
+/* CD poori disc par cover */
+.music .thumbs i {
+  background-size: 100%, 140%;
+  background-position: center;
+  box-shadow: 0 5px 10px #0004;
+}
+.thumbs small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #777;
+  font-weight: 400;
+}
+/* Tray ke buttons */
+.music .tray button {
+  font: 600 0.8rem var(--body);
+  color: var(--ink);
+  background: #0000000a;
+  border: 1.5px solid #0003;
+  border-radius: 99px;
+  min-width: 36px;
+  height: 34px;
+  padding: 0 13px;
+  cursor: pointer;
+}
+.music .tray button:hover {
+  border-color: var(--ink);
+}
+.music .tray button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* Turntable ka volume fader */
+.music .fader {
+  position: absolute;
+  right: 4.5%;
+  top: 50%;
+  width: 40px;
+  height: 36%;
+  margin: 0;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  appearance: none;
+  cursor: ns-resize;
+  touch-action: none;
+  background: repeating-linear-gradient(#111 0 1.5px, #0000 1.5px 10px) left /
+    8px 100% no-repeat;
+}
+.fader::-webkit-slider-runnable-track {
+  width: 4px;
+  height: 100%;
+  background: #141414;
+  border-radius: 4px;
+}
+.fader::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 14px;
+  margin-left: -11px;
+  border-radius: 3px;
+  background: linear-gradient(#333 40%, #fff 45% 55%, #111 60%);
+  box-shadow: 0 4px 6px #0007;
+}
+.fader::-moz-range-track {
+  width: 4px;
+  background: #141414;
+}
+.fader::-moz-range-thumb {
+  width: 26px;
+  height: 14px;
+  border: 0;
+  border-radius: 3px;
+  background: #222;
+}
+.vol-tag {
+  position: absolute;
+  right: 6%;
+  top: 45%;
+  font: 700 0.6rem var(--body);
+  color: #111;
+}

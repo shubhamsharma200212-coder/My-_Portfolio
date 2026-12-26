@@ -211,3 +211,49 @@ header .pill {
   -webkit-background-clip: text;
   background-clip: text;
 }
+/* Word aur character ka centre ek hi jagah */
+.hero-word {
+  top: 45%;
+  translate: 0 -50%;
+}
+.kicker {
+  top: 20%;
+}
+.mascot {
+  top: 21%;
+  bottom: auto;
+  height: 48%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  translate: none;
+  width: min(80vw, 62vh);
+  z-index: 1;
+}
+.mascot img {
+  transform-origin: 50% 100%;
+}
+/* Lambe, tight letters */
+.hero-word {
+  top: 46%;
+  font-family: "Lilita One", var(--display);
+  font-size: min(calc(130vw / var(--len, 9)), 22vh);
+  line-height: 0.86;
+  letter-spacing: 0.05em;
+}
+.letter {
+  -webkit-text-stroke-width: 2px;
+}
+
+/* Character chhota, word ke beech mein */
+.mascot {
+  top: 28%;
+  height: 43%;
+}
+.kicker {
+  top: 22%;
+  left: 22%;
+}
+/* 
+Character ko hamesha dikhao, chahe intro animation atak jaye
+#mascot { visibility: visible !important; opacity: 1 !important; } */
