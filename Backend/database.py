@@ -1,9 +1,14 @@
 import json
+import os
+import tempfile
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-DB_PATH = Path(__file__).parent / "portfolio.db"
+if os.getenv("VERCEL"):
+    DB_PATH = Path(tempfile.gettempdir()) / "portfolio.db"
+else:
+    DB_PATH = Path(__file__).parent / "portfolio.db"
 
 
 @contextmanager
