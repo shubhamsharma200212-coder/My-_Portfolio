@@ -22,7 +22,6 @@ async function playIntro() {
     gsap.set(".paper", { yPercent: 110 });
     preloader.style.background = "transparent";
 
-    // Font ke liye zyada se zyada 2 second ruko
     await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2000))]);
 
     const step = (innerWidth * 0.8) / letters.length;
