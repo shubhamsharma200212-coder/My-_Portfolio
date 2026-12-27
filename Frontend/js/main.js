@@ -1,5 +1,7 @@
 // Shared setup. Later phases add their own files after this one.
 gsap.registerPlugin(ScrollTrigger);
+const isTouch = matchMedia("(pointer: coarse)").matches;
+ScrollTrigger.config({ ignoreMobileResize: true });
 ScrollTrigger.clearScrollMemory("manual");
 window.scrollTo(0, 0);
 

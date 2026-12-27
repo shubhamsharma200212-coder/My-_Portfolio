@@ -11,6 +11,10 @@ const FULL =
 function unfold() {
   const art = mascotBox.firstElementChild || mascotBox;
   if (reduceMotion) return;
+    if (isTouch) {
+    art.animate([{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "scale(1)" }], 220);
+    return;
+  }
 
   const open = art.animate(
     [

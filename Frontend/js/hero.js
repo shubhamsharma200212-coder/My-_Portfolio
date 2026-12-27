@@ -95,9 +95,8 @@ function showPersona(i) {
       y: 50,
       rotate: () => gsap.utils.random(-35, 35),
       opacity: 0,
-      stagger: 0.03,
-      duration: 0.5,
-      ease: "back.out(2)",
+      stagger: isTouch ? 0.008 : 0.03, 
+      duration: isTouch ? 0.25 : 0.5,
     });
     gsap.fromTo(
       "#mascot",
@@ -107,21 +106,24 @@ function showPersona(i) {
   }
 }
 
+const centers = personas.map((_, i) => (i + 0.5) / personas.length);
+
 const pin = ScrollTrigger.create({
   trigger: hero,
   start: "top top",
-  end: () => "+=" + window.innerHeight * personas.length * 0.6,
+  end: () => "+=" + window.innerHeight * personas.length * (isTouch ? 0.8 : 0.6),
   pin: true,
   invalidateOnRefresh: true,
+  // On phones, each swipe settles on one persona
+  snap: isTouch
+    ? { snapTo: [0, ...centers, 1], duration: { min: 0.2, max: 0.4 }, delay: 0.05, inertia: false }
+    : false,
   onUpdate: (self) =>
-    showPersona(
-      Math.min(
-        personas.length - 1,
-        Math.floor(self.progress * personas.length),
-      ),
-    ),
+    showPersona(Math.min(personas.length - 1, Math.floor(self.progress * personas.length))),
 });
 
+// Download all photos early
+personas.forEach((p) => p.img && (new Image().src = p.img));
 personas.forEach((p, i) => {
   const btn = document.createElement("button");
   btn.setAttribute("aria-label", p.word.replace("\n", " "));

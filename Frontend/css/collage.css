@@ -95,3 +95,9 @@
 body.intro-running #mascot { visibility: hidden; }
 body.intro-running #mascot { visibility: hidden !important; }
 body:not(.intro-running) #mascot { visibility: visible !important; opacity: 1 !important; }
+@media (pointer: coarse) {
+  .letter g[filter] { filter: none; }
+  .grain { display: none; }
+  .paper { filter: none; }
+  .hero .mascot { filter: drop-shadow(0 4px 4px #0004); }
+}
