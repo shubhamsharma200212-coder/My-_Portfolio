@@ -47,9 +47,10 @@ SEED = {
         "name": "Shubham Sharma",
         "email": "shubhamsharma252006@gmail.com",
         "phone": "+91 9015341994",
-                "socials": json.dumps([
+        "socials": json.dumps([
             {"label": "GitHub", "url": "https://github.com/shubhamsharma200212-coder"},
             {"label": "LinkedIn", "url": "https://www.linkedin.com/in/shubham-sharma-62a160379/"},
+            {"label": "Instagram", "url": "https://www.instagram.com/sharma_shubham6472/"},
         ]),
     }],
     "timeline": [
