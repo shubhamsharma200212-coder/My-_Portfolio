@@ -34,16 +34,16 @@ async function initContact() {
     if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
     return a;
   };
-  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const icons = {
-    GitHub: "M8 6l-6 6 6 6M16 6l6 6-6 6",
-    LinkedIn: "M3 8h18v12H3zM9 8V4h6v4",
-    Instagram: "M3 7h18v13H3zM12 10a3.5 3.5 0 100 7 3.5 3.5 0 000-7M8 7l2-3h4l2 3",
-  };
-  $("social").replaceChildren(...p.socials.slice(0, 3).map((s) => {
+    $("social").replaceChildren(...p.socials.slice(0, 3).map((s) => {
     const a = link("", s.url);
-    a.innerHTML = icon(icons[s.label] || "M4 12h16M12 4v16");
     a.setAttribute("aria-label", s.label);
+    a.title = s.label;
+
+    const img = make("img");
+    img.alt = "";
+    img.onerror = () => a.replaceChildren(s.label.slice(0, 2)); // if the file is missing
+    img.src = `images/icons/${s.label.toLowerCase()}.png`;
+    a.append(img);
     return a;
   }));
 
